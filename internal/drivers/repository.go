@@ -46,3 +46,35 @@ func (r *Repository) UpdateDriverStatus(
 		Where("user_id = ?", userID).
 		Update("status", status).Error
 }
+
+func (r *Repository) GetDriverByUserID(
+	userID string,
+) (*models.Driver, error) {
+
+	var driver models.Driver
+
+	err := r.db.Where(
+		"user_id = ?",
+		userID,
+	).First(&driver).Error
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &driver, nil
+}
+
+func (r *Repository) UpdateDriverLocation(
+	userID string,
+	lat float64,
+	lng float64,
+) error {
+
+	return r.db.Model(&models.Driver{}).
+		Where("user_id = ?", userID).
+		Updates(map[string]interface{}{
+			"current_lat": lat,
+			"current_lng": lng,
+		}).Error
+}

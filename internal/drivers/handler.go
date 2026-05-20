@@ -100,3 +100,21 @@ func (h *Handler) GoOffline(c *gin.Context) {
 		"message": "driver is now offline",
 	})
 }
+
+func (h *Handler) UpdateLocation(c *gin.Context) {
+	var req UpdateLocationRequest
+
+	err := c.ShouldBindJSON(&req)
+
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err,
+		})
+		return
+	}
+	userIdValue, _ := c.Get("user_id")
+
+	userID := userIdValue.(string)
+
+	err = h.service.UpdateLocation(userID, &req)
+}

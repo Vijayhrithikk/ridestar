@@ -51,3 +51,12 @@ func (s *Service) GoOffline(userID string) error {
 		models.DriverOffline,
 	)
 }
+
+func (s *Service) UpdateLocation(userID string, req *UpdateLocationRequest) error {
+
+	return s.repo.UpdateDriverLocation(
+		userID,
+		req.Latitude,
+		req.Longitude,
+	)
+}

@@ -59,3 +59,53 @@ func (h *Handler) CreateRide(c *gin.Context) {
 	})
 
 }
+
+func (h *Handler) StartRide(c *gin.Context) {
+
+	rideID := c.Param("id")
+
+	userIDValue, _ := c.Get("user_id")
+
+	userID := userIDValue.(string)
+
+	err := h.service.StartRide(
+		userID,
+		rideID,
+	)
+
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "ride started",
+	})
+}
+
+func (h *Handler) CompleteRide(c *gin.Context) {
+
+	rideID := c.Param("id")
+
+	userIDValue, _ := c.Get("user_id")
+
+	userID := userIDValue.(string)
+
+	err := h.service.CompleteRide(
+		userID,
+		rideID,
+	)
+
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "ride completed",
+	})
+}

@@ -28,5 +28,7 @@ func RegisterRoutes(router *gin.Engine, cfg *config.Config) {
 		driverRoutes.POST("/online", handler.GoOnline)
 
 		driverRoutes.POST("/offline", handler.GoOffline)
+
+		driverRoutes.POST("/location", handler.UpdateLocation)
 	}
 }
